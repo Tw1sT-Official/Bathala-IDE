@@ -112,7 +112,7 @@ class MainActivity : FlutterActivity() {
                     "shareSelfApk" -> {
                         try {
                             val src = File(applicationInfo.sourceDir)
-                            val out = File(cacheDir, "BathalaIDE_v0.1.apk")
+                            val out = File(cacheDir, "BathalaIDE_v0.1.1.apk")
                             src.copyTo(out, overwrite = true)
                             shareFile(out, "Share Bathala IDE APK")
                             result.success(true)

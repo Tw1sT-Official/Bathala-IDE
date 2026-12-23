@@ -1,7 +1,7 @@
 name: bathala_ide
 description: "Bathala IDE — Modern Offline Pocket Android IDE with Free BYOK AI Coding Agent"
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ^3.13.7
@@ -13,6 +13,7 @@ dependencies:
   path_provider: ^2.1.4
   http: ^1.2.2
   webview_flutter: ^4.10.0
+  audioplayers: ^6.1.0
 
 dev_dependencies:
   flutter_test:
@@ -25,3 +26,6 @@ flutter:
     - assets/app_icon.png
     - assets/shell_template.apk
     - assets/bathala_debug.p12
+    - assets/twist_logo.png
+    - assets/twist-logo-web.png
+    - assets/twist_intro_audio.wav

@@ -19,7 +19,7 @@ class IdeHomeScreen extends StatefulWidget {
 }
 
 class _IdeHomeScreenState extends State<IdeHomeScreen> {
-  static const String _versionLabel = 'v0.1';
+  static const String _versionLabel = 'v0.1.1';
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final ProjectService _projectService = ProjectService();
@@ -620,13 +620,20 @@ class _IdeHomeScreenState extends State<IdeHomeScreen> {
             const Text('Bathala IDE $_versionLabel', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
           ],
         ),
-        content: const Text(
-          'Modern Offline Pocket Android IDE by Tw1sT.\n\n'
-          '• Edit HTML/CSS/JS apps with syntax highlighting & quick-symbol toolbar\n'
-          '• Preview offline with live console logs\n'
-          '• Build & v2-sign standalone installable Android APKs 100% offline\n'
-          '• Free BYOK AI Coding Agent (Gemini, Groq, OpenRouter, or local Ollama)',
-          style: TextStyle(fontSize: 13, height: 1.45, color: ForgeTheme.textSecondary),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset('assets/twist_logo.png', height: 60),
+            const SizedBox(height: 12),
+            const Text(
+              'Modern Offline Pocket Android IDE by Tw1sT.\n\n'
+              '• Edit HTML/CSS/JS apps with syntax highlighting & quick-symbol toolbar\n'
+              '• Preview offline with live console logs\n'
+              '• Build & v2-sign standalone installable Android APKs 100% offline\n'
+              '• Free BYOK AI Coding Agent (Gemini, Groq, OpenRouter, or local Ollama)',
+              style: TextStyle(fontSize: 13, height: 1.45, color: ForgeTheme.textSecondary),
+            ),
+          ],
         ),
         actions: [
           FilledButton(

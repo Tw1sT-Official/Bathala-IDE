@@ -1,7 +1,11 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'screens/ide_home_screen.dart';
 import 'theme/forge_theme.dart';
+import 'widgets/twist_splash_screen.dart';
+
+final AudioPlayer _introPlayer = AudioPlayer();
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,7 +22,16 @@ class ForgeIdeApp extends StatelessWidget {
       title: 'Bathala IDE',
       debugShowCheckedModeBanner: false,
       theme: ForgeTheme.buildTheme(),
-      home: const IdeHomeScreen(),
+      home: Tw1sTSplashScreen(
+        logoAssetPath: 'assets/twist-logo-web.png',
+        nextScreen: const IdeHomeScreen(),
+        onStartAudio: () {
+          _introPlayer.play(AssetSource('twist_intro_audio.wav'));
+        },
+        onStopAudio: () {
+          _introPlayer.stop();
+        },
+      ),
     );
   }
 }
